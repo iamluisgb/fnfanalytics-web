@@ -26,6 +26,7 @@ PAGINAS = {
     "cuaderno-digital.html": "cuaderno-digital",
     "fuentes-datos-publicos.html": "fuentes",
     "privacidad.html": "",
+    "asistentes-ia.html": "asistentes-ia",
     "aviso-legal.html": "",
     "404.html": "",
     "herramientas/calculadora-caldo.html": "calculadora",
@@ -42,6 +43,7 @@ ENLACES_PIE = """    <nav aria-label="Pie">
       <a href="/fuentes-datos-publicos">Fuentes de datos públicos</a>
       <a href="/usos/">Usos autorizados</a>
       <a href="/metodo">Cómo comprobamos</a>
+      <a href="/asistentes-ia">Asistentes de IA</a>
       <a href="/asesores">Asesores</a>
       <a href="https://app.fnfanalytics.com/users/login/">Entrar</a>
       <a href="/privacidad">Privacidad</a>
