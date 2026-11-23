@@ -63,7 +63,7 @@
 </header>
 
 <main class="prose">
-<p class="upd">ÚLTIMA ACTUALIZACIÓN: 14 DE NOVIEMBRE DE 2026</p>
+<p class="upd">ÚLTIMA ACTUALIZACIÓN: 23 DE NOVIEMBRE DE 2026</p>
 
 <h2>Qué es</h2>
 <p>FnF tiene un servidor <a href="https://modelcontextprotocol.io">MCP</a> (Model Context Protocol), el estándar con el que los asistentes de IA se conectan a otras aplicaciones. Con él, tu asistente puede consultar los datos de tu explotación en FnF y proponer partes de trabajo. Nunca crea ni cambia nada por su cuenta: lo que propone queda en la bandeja de la aplicación y lo confirma una persona.</p>
@@ -107,6 +107,8 @@
     <tr><td><code>get_authorized_uses</code></td><td>Usos autorizados de un fitosanitario según el Registro Oficial del MAPA: dosis, plazo de seguridad y plaga, con la fecha de la carga y la ficha oficial.</td></tr>
     <tr><td><code>check_treatment</code></td><td>¿Puedo aplicar este producto en este cultivo a esta dosis? Lo comprueba contra el registro, <a href="/metodo">con las mismas reglas que la aplicación</a>.</td></tr>
     <tr><td><code>get_field_notebook</code></td><td>Las fichas del cuaderno de explotación, con los huecos que faltan por rellenar.</td></tr>
+    <tr><td><code>check_inspection_readiness</code></td><td>¿Estoy listo para una inspección? Repasa un periodo como lo haría el inspector: huecos del cuaderno, tratamientos que el registro no ampara, cosechas dentro del plazo de seguridad y partes sin cerrar, con el enlace para arreglar cada cosa. Si algo no se ha podido comprobar (un producto sin nº de registro, un equipo de aplicación sin marcar, un periodo sin partes), lo dice y no lo da por bueno.</td></tr>
+    <tr><td><code>get_costs</code></td><td>Coste por cultivo y campaña (€ y €/ha), por personal, maquinaria, productos y servicios, o por labor; señala las líneas sin tarifa (permiso «Costes»).</td></tr>
     <tr><td><code>list_pending_drafts</code></td><td>Los borradores que esperan revisión en la bandeja.</td></tr>
     <tr><td><code>propose_work_record</code></td><td>Proponer un parte (permiso «Proponer»). Queda en «Por revisar»; no cuenta hasta que una persona lo confirma.</td></tr>
   </tbody>
@@ -117,8 +119,11 @@
   <li>«¿Qué tratamientos hicimos en el almendro en octubre y con qué productos?»</li>
   <li>«¿Puedo echar este fungicida en el olivar a 300 g/hL? ¿Qué plazo de seguridad tiene?»</li>
   <li>«¿Qué le falta al cuaderno de explotación para la ficha de tratamientos?»</li>
+  <li>«¿Estoy listo para una inspección del cuaderno de esta campaña?»</li>
+  <li>«¿Cuánto me cuesta la hectárea de viña esta campaña, y en qué se va?»</li>
   <li>«Apunta un parte: hoy poda en La Solana, cuatro personas, seis horas.»</li>
 </ul>
+<p>El conector trae también una petición ya preparada, «Revisar el cuaderno antes de una inspección», que hace ese repaso de principio a fin.</p>
 <p>Las respuestas son orientativas y no sustituyen la etiqueta del producto ni al asesor.</p>
 
 <h2 id="privacidad">Tus datos</h2>
