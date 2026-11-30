@@ -1,0 +1,16 @@
+// Delante de GitHub Pages en fnfanalytics.com: añade las cabeceras de seguridad que Pages
+// no deja poner y una caché larga para los estáticos. No toca el contenido.
+// Deploy: `npx wrangler deploy` desde este directorio, con CLOUDFLARE_API_TOKEN.
+// Requiere el DNS de fnfanalytics.com y www en «proxied». Para quitarlo: DNS en «DNS only».
+// La CSP se probó en las 264 páginas (sin infracciones) el 30-nov-2026: si añades un dominio
+// externo (mapas, analítica, formularios), añádelo aquí o la página lo bloqueará.
+{
+  "name": "fnf-cabeceras",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "fnfanalytics.com/*", "zone_name": "fnfanalytics.com" },
+    { "pattern": "www.fnfanalytics.com/*", "zone_name": "fnfanalytics.com" }
+  ]
+}
