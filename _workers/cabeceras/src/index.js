@@ -53,8 +53,12 @@ function minificarCss(t) {
 
 export default {
   async fetch(request) {
-    const res = await fetch(request);
     const url = new URL(request.url);
+    // El HTML también se guarda en el borde 5 minutos (Pages ya pide 10): evita ir a GitHub en
+    // cada visita. Tras publicar, un cambio tarda como mucho 5 minutos en verse.
+    const res = request.method === 'GET'
+      ? await fetch(request, { cf: { cacheEverything: true, cacheTtl: 300 } })
+      : await fetch(request);
     const css = res.ok && !url.pathname.endsWith('.min.css') && (res.headers.get('content-type') || '').startsWith('text/css');
     const r = css ? new Response(minificarCss(await res.text()), res) : new Response(res.body, res);
     for (const [k, v] of Object.entries(SEGURIDAD)) r.headers.set(k, v);
