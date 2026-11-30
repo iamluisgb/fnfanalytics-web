@@ -59,7 +59,7 @@ def cabecera(origen=""):
     return f"""{SALTO}
 <nav class="nav" aria-label="Principal">
   <div class="in">
-    <a class="logo" href="/"><img src="/assets/logo-mark.png" alt="" width="19" height="34"><span class="lt"><b>food&amp;farm</b><i>analytics</i></span></a>
+    <a class="logo" href="/"><img src="/assets/logo-mark-57.png" alt="" width="19" height="34"><span class="lt"><b>food&amp;farm</b><i>analytics</i></span></a>
     <div class="nav-links">
       <div class="nav-secciones">
         <a href="/#inteligencia">Inteligencia</a>
@@ -92,7 +92,7 @@ def cabecera(origen=""):
 def pie():
     return f"""<footer>
   <div class="in">
-    <div class="fl"><img src="/assets/logo-mark.png" alt="" width="13" height="24"><b>food&amp;farm analytics</b></div>
+    <div class="fl"><img src="/assets/logo-mark-57.png" alt="" width="13" height="24"><b>food&amp;farm analytics</b></div>
 {ENLACES_PIE}
     <p>© 2026 · <a href="mailto:hola@fnfanalytics.com">hola@fnfanalytics.com</a></p>
   </div>
