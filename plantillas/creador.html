@@ -176,8 +176,8 @@
     <div class="marca-cab"><img src="logo-fnf.png" alt="FnF Analytics"><span>Creador de partes</span></div>
 
     <div class="acciones">
-      <button onclick="imprimir()">Imprimir / Guardar PDF</button>
-      <button class="sec" onclick="copiarEnlace()">Copiar enlace</button>
+      <button data-accion="imprimir">Imprimir / Guardar PDF</button>
+      <button class="sec" data-accion="copiarEnlace">Copiar enlace</button>
     </div>
     <div><span class="chip" id="estado">listo · sin registro</span></div>
 
@@ -207,7 +207,7 @@
         <option value="num">número</option>
         <option value="marca">casilla</option>
       </select>
-      <button class="sec" onclick="anadirCol()">Añadir</button>
+      <button class="sec" data-accion="anadirCol">Añadir</button>
     </div>
     <p class="ayuda">La casilla es el cuadradito que se marca; el número es la numeración de la línea.</p>
 
@@ -215,7 +215,7 @@
     <textarea id="leyenda" spellcheck="false"></textarea>
     <p class="ayuda">Una por línea. Con «A = Abonado» se imprime la letra en negrita y el texto al lado.
       Lo que se repite conviene marcarlo, no escribirlo.</p>
-    <div style="margin-top:8px"><button class="mini" onclick="restaurarVocabulario()">Restaurar el del preset</button></div>
+    <div style="margin-top:8px"><button class="mini" data-accion="restaurarVocabulario">Restaurar el del preset</button></div>
   </aside>
 
   <div class="lienzo">
@@ -337,7 +337,7 @@ function cargar(id, guardado) {
 
 function pintarTodo() {
   document.getElementById("presets").innerHTML = Object.keys(PRESETS).map(k =>
-    '<button class="preset ' + (k === est.preset ? "on" : "") + '" onclick="elegir(\'' + k + '\')">' +
+    '<button class="preset ' + (k === est.preset ? "on" : "") + '" data-preset="' + k + '">' +
     esc(PRESETS[k].titulo) + "<small>" + PRESETS[k].codigo + " · " + PRESETS[k].filas + " líneas</small></button>").join("");
   document.getElementById("titulo").value = est.titulo;
   document.getElementById("subtitulo").value = est.subtitulo;
@@ -345,12 +345,12 @@ function pintarTodo() {
   document.getElementById("leyenda").value = est.leyenda.map(l => (l[0] ? l[0] + " = " : "") + l[1]).join("\n");
   document.getElementById("cols").innerHTML = est.cols.map((c, i) =>
     '<div class="col' + (c.on ? "" : " apagada") + '">' +
-      '<input type="checkbox" ' + (c.on ? "checked" : "") + ' onchange="toggleCol(' + i + ',this.checked)" title="Mostrar en la hoja">' +
-      '<input type="text" value="' + esc(c.label) + '" oninput="editCol(' + i + ',this.value)">' +
+      '<input type="checkbox" ' + (c.on ? "checked" : "") + ' data-col-on="' + i + '" title="Mostrar en la hoja">' +
+      '<input type="text" value="' + esc(c.label) + '" data-col-label="' + i + '">' +
       '<span class="tipo">' + TIPOS[c.tipo] + "</span>" +
-      '<span class="mover"><button class="mini" onclick="moverCol(' + i + ',-1)" title="Subir">&uarr;</button>' +
-      '<button class="mini" onclick="moverCol(' + i + ',1)" title="Bajar">&darr;</button>' +
-      '<button class="mini" onclick="borrarCol(' + i + ')" title="Quitar">&times;</button></span>' +
+      '<span class="mover"><button class="mini" data-mover="' + i + '" data-dir="-1" title="Subir">&uarr;</button>' +
+      '<button class="mini" data-mover="' + i + '" data-dir="1" title="Bajar">&darr;</button>' +
+      '<button class="mini" data-borrar="' + i + '" title="Quitar">&times;</button></span>' +
     "</div>").join("");
 }
 
@@ -474,6 +474,18 @@ document.getElementById("subtitulo").oninput = e => { est.subtitulo = e.target.v
 document.getElementById("filas").oninput = e => { est.filas = Math.max(2, Math.min(16, +e.target.value || 2)); render(); };
 document.getElementById("leyenda").oninput = leerLeyenda;
 document.getElementById("nueva").addEventListener("keydown", e => { if (e.key === "Enter") anadirCol(); });
+// Sin onclick en el HTML: la política de seguridad (CSP) de la web no deja ejecutar manejadores en línea.
+const ACCIONES = { imprimir, copiarEnlace, anadirCol, restaurarVocabulario };
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-accion],[data-preset],[data-mover],[data-borrar]");
+  if (!b) return;
+  if (b.dataset.accion) ACCIONES[b.dataset.accion]();
+  else if (b.dataset.preset) elegir(b.dataset.preset);
+  else if (b.dataset.mover) moverCol(+b.dataset.mover, +b.dataset.dir);
+  else if (b.dataset.borrar) borrarCol(+b.dataset.borrar);
+});
+document.addEventListener("change", e => { const t = e.target; if (t.dataset && t.dataset.colOn !== undefined) toggleCol(+t.dataset.colOn, t.checked); });
+document.addEventListener("input", e => { const t = e.target; if (t.dataset && t.dataset.colLabel !== undefined) editCol(+t.dataset.colLabel, t.value); });
 
 const guardado = leerHash();
 cargar(guardado && PRESETS[guardado.preset] ? guardado.preset : "R001", guardado);

@@ -1,7 +1,9 @@
 // Cabeceras de seguridad y caché para fnfanalytics.com (GitHub Pages detrás).
-const CSP = [
+// Los scripts en línea solo se ejecutan si llevan el nonce de esta respuesta: el Worker se lo pone a
+// cada <script> del HTML con HTMLRewriter. Nada de 'unsafe-inline' ni de onclick en el HTML.
+const csp = (nonce) => [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'nonce-${nonce}'`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.ign.es https://sigpac-hubcloud.es",
   "font-src 'self' data:",
@@ -18,7 +20,6 @@ const CSP = [
 
 const SEGURIDAD = {
   'Strict-Transport-Security': 'max-age=31536000',
-  'Content-Security-Policy': CSP,
   'X-Frame-Options': 'SAMEORIGIN',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -59,8 +60,15 @@ export default {
     const res = request.method === 'GET'
       ? await fetch(request, { cf: { cacheEverything: true, cacheTtl: 300 } })
       : await fetch(request);
-    const css = res.ok && !url.pathname.endsWith('.min.css') && (res.headers.get('content-type') || '').startsWith('text/css');
-    const r = css ? new Response(minificarCss(await res.text()), res) : new Response(res.body, res);
+    const tipo = res.headers.get('content-type') || '';
+    const css = res.ok && !url.pathname.endsWith('.min.css') && tipo.startsWith('text/css');
+    const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+    let r = css ? new Response(minificarCss(await res.text()), res) : new Response(res.body, res);
+    if (tipo.startsWith('text/html')) {
+      r = new HTMLRewriter().on('script', { element(e) { e.setAttribute('nonce', nonce); } }).transform(r);
+    }
+    // En un 304 no va CSP: el navegador mezclaría la cabecera nueva (otro nonce) con el HTML que ya tiene.
+    if (res.status !== 304) r.headers.set('Content-Security-Policy', csp(nonce));
     for (const [k, v] of Object.entries(SEGURIDAD)) r.headers.set(k, v);
     const cc = res.ok ? cache(url) : null;
     if (cc) r.headers.set('Cache-Control', cc);
