@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conecta FnF a tu asistente de IA · Food & Farm Analytics</title>
+<meta name="description" content="Cómo conectar FnF Analytics con Claude, ChatGPT u otro asistente de IA por MCP: qué puede consultar, qué permisos das y cómo quitar la conexión.">
+<link rel="canonical" href="https://fnfanalytics.com/asistentes-ia">
+<meta property="og:title" content="Conecta FnF a tu asistente de IA · Food & Farm Analytics">
+<meta property="og:description" content="Cómo conectar FnF Analytics con Claude, ChatGPT u otro asistente de IA por MCP: qué puede consultar, qué permisos das y cómo quitar la conexión.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fnfanalytics.com/asistentes-ia">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://fnfanalytics.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0c1210">
+<link rel="preload" href="/assets/fonts/Poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=70d4d0a1a6">
+<script defer src="/u/s.js" data-website-id="08c1619b-4bb8-471b-9dc9-9b6cda88e8ae" data-host-url="https://cloud.umami.is" data-domains="fnfanalytics.com,www.fnfanalytics.com"></script>
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<nav class="nav" aria-label="Principal">
+  <div class="in">
+    <a class="logo" href="/"><img src="/assets/logo-mark.png" alt="" width="19" height="34"><span class="lt"><b>food&amp;farm</b><i>analytics</i></span></a>
+    <div class="nav-links">
+      <div class="nav-secciones">
+        <a href="/#inteligencia">Inteligencia</a>
+        <a href="/asesores">Asesores</a>
+        <a href="/#precios">Precios</a>
+        <a href="/cuaderno-digital">Cuaderno digital</a>
+      </div>
+      <details class="nav-movil">
+        <summary>Menú</summary>
+        <div class="nav-movil__panel">
+          <a class="nav-movil__entrar" href="https://app.fnfanalytics.com/users/login/" data-umami-event="nav-entrar">Entrar</a>
+          <a href="/#inteligencia">Inteligencia</a>
+          <a href="/#analitica">Analítica</a>
+          <a href="/asesores">Asesores</a>
+          <a href="/#precios">Precios</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/cuaderno-digital">Cuaderno digital 2027</a>
+          <a href="/plantillas/">Herramientas gratis</a>
+        </div>
+      </details>
+      <a class="btn btn-ghost nav-entrar" href="https://app.fnfanalytics.com/users/login/" data-umami-event="nav-entrar">Entrar</a>
+      <a class="btn btn-primary" href="/?origen=asistentes-ia#acceso">Solicita acceso</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head" id="contenido">
+  <div class="container">
+    <span class="label" style="color:var(--brand)">asistentes de ia</span>
+    <h1>Conecta FnF a tu asistente de IA</h1>
+    <p>Pregunta a Claude, ChatGPT u otro asistente por tus partes, tu almacén o tu cuaderno, con los datos de tu explotación y contra el registro oficial de fitosanitarios. Tú eliges qué empresas ve y qué puede hacer.</p>
+  </div>
+</header>
+
+<main class="prose">
+<p class="upd">ÚLTIMA ACTUALIZACIÓN: 23 DE NOVIEMBRE DE 2026</p>
+
+<h2>Qué es</h2>
+<p>FnF tiene un servidor <a href="https://modelcontextprotocol.io">MCP</a> (Model Context Protocol), el estándar con el que los asistentes de IA se conectan a otras aplicaciones. Con él, tu asistente puede consultar los datos de tu explotación en FnF y proponer partes de trabajo. Nunca crea ni cambia nada por su cuenta: lo que propone queda en la bandeja de la aplicación y lo confirma una persona.</p>
+<p>Dirección del servidor: <code>https://app.fnfanalytics.com/mcp</code></p>
+<p>Necesitas una cuenta de FnF. Si aún no la tienes, <a href="/?origen=asistentes-ia#acceso">solicita acceso</a>.</p>
+
+<h2 id="conectar">Cómo se conecta</h2>
+<h3>Claude (claude.ai, escritorio y móvil)</h3>
+<ol>
+  <li>En Claude, abre <b>Ajustes → Conectores</b> y añade un conector personalizado con la dirección <code>https://app.fnfanalytics.com/mcp</code>.</li>
+  <li>Pulsa <b>Conectar</b>. Se abre FnF: entra con tu usuario.</li>
+  <li>Elige qué empresas puede ver y qué puede hacer, y pulsa <b>Permitir</b>.</li>
+</ol>
+<h3>ChatGPT</h3>
+<ol>
+  <li>En <b>Ajustes → Apps y conectores</b>, activa el modo desarrollador en los ajustes avanzados.</li>
+  <li>Crea un conector con la dirección <code>https://app.fnfanalytics.com/mcp</code> y autenticación OAuth.</li>
+  <li>Entra con tu usuario de FnF, elige empresas y permisos y pulsa <b>Permitir</b>.</li>
+</ol>
+<h3>Claude Code, Cursor, VS Code, n8n y otros</h3>
+<p>Los que admiten OAuth se conectan igual, con la dirección del servidor. Los que no, con una clave: créala en la aplicación, en <b>Asistentes de IA</b>, y mándala en la cabecera <code>Authorization: Bearer</code>. Por ejemplo, en Claude Code:</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>claude mcp add --transport http fnf https://app.fnfanalytics.com/mcp</code></pre>
+
+<h2 id="permisos">Permisos</h2>
+<ul>
+  <li><b>Leer</b> (siempre): consultar partes, almacén, cuaderno y usos autorizados.</li>
+  <li><b>Proponer</b>: dejar partes en la bandeja para que alguien los confirme.</li>
+  <li><b>Costes</b>: ver precios y costes. Márcalo solo si lo necesitas.</li>
+</ul>
+<p>Puedes dar acceso a todas tus empresas o solo a algunas. El asistente nunca ve más de lo que ve tu usuario, y lo que no le permites ni se le ofrece.</p>
+
+<h2 id="que-puede-hacer">Qué puede hacer</h2>
+<table>
+  <thead><tr><th>Herramienta</th><th>Para qué</th></tr></thead>
+  <tbody>
+    <tr><td><code>list_companies</code></td><td>Las explotaciones a las que tienes acceso.</td></tr>
+    <tr><td><code>get_catalog</code></td><td>Cultivos, labores, trabajadores, máquinas y productos dados de alta.</td></tr>
+    <tr><td><code>search_work_records</code></td><td>Buscar partes de trabajo por fechas, cultivo, labor o producto.</td></tr>
+    <tr><td><code>get_work_record</code></td><td>Un parte completo: cuadrilla y horas, maquinaria, productos y su plazo de seguridad.</td></tr>
+    <tr><td><code>get_stock</code></td><td>Existencias por producto, almacén y lote, con avisos de caducidad.</td></tr>
+    <tr><td><code>get_authorized_uses</code></td><td>Usos autorizados de un fitosanitario según el Registro Oficial del MAPA: dosis, plazo de seguridad y plaga, con la fecha de la carga y la ficha oficial.</td></tr>
+    <tr><td><code>check_treatment</code></td><td>¿Puedo aplicar este producto en este cultivo a esta dosis? Lo comprueba contra el registro, <a href="/metodo">con las mismas reglas que la aplicación</a>.</td></tr>
+    <tr><td><code>get_field_notebook</code></td><td>Las fichas del cuaderno de explotación, con los huecos que faltan por rellenar.</td></tr>
+    <tr><td><code>check_inspection_readiness</code></td><td>¿Estoy listo para una inspección? Repasa un periodo como lo haría el inspector: huecos del cuaderno, tratamientos que el registro no ampara, cosechas dentro del plazo de seguridad y partes sin cerrar, con el enlace para arreglar cada cosa. Si algo no se ha podido comprobar (un producto sin nº de registro, un equipo de aplicación sin marcar, un periodo sin partes), lo dice y no lo da por bueno.</td></tr>
+    <tr><td><code>get_costs</code></td><td>Coste por cultivo y campaña (€ y €/ha), por personal, maquinaria, productos y servicios, o por labor; señala las líneas sin tarifa (permiso «Costes»).</td></tr>
+    <tr><td><code>list_pending_drafts</code></td><td>Los borradores que esperan revisión en la bandeja.</td></tr>
+    <tr><td><code>propose_work_record</code></td><td>Proponer un parte (permiso «Proponer»). Queda en «Por revisar»; no cuenta hasta que una persona lo confirma.</td></tr>
+  </tbody>
+</table>
+
+<h2>Ejemplos de preguntas</h2>
+<ul>
+  <li>«¿Qué tratamientos hicimos en el almendro en octubre y con qué productos?»</li>
+  <li>«¿Puedo echar este fungicida en el olivar a 300 g/hL? ¿Qué plazo de seguridad tiene?»</li>
+  <li>«¿Qué le falta al cuaderno de explotación para la ficha de tratamientos?»</li>
+  <li>«¿Estoy listo para una inspección del cuaderno de esta campaña?»</li>
+  <li>«¿Cuánto me cuesta la hectárea de viña esta campaña, y en qué se va?»</li>
+  <li>«Apunta un parte: hoy poda en La Solana, cuatro personas, seis horas.»</li>
+</ul>
+<p>El conector trae también una petición ya preparada, «Revisar el cuaderno antes de una inspección», que hace ese repaso de principio a fin.</p>
+<p>Las respuestas son orientativas y no sustituyen la etiqueta del producto ni al asesor.</p>
+
+<h2 id="privacidad">Tus datos</h2>
+<p>El asistente recibe los datos que pide de las empresas y con los permisos que diste, incluidos los nombres de tus trabajadores; nunca NIF ni teléfonos, ni audios, fotos o transcripciones. Al proveedor del asistente lo eliges tú. Más detalle en la <a href="/privacidad#asistentes-de-ia">política de privacidad</a>.</p>
+
+<h2>Quitar la conexión</h2>
+<p>En la aplicación, en <b>Asistentes de IA</b>, pulsa <b>Quitar</b> junto a la conexión. Desde ese momento el asistente no puede pedir nada más.</p>
+
+<h2>Ayuda</h2>
+<p>Escríbenos a <a href="mailto:hola@fnfanalytics.com">hola@fnfanalytics.com</a>.</p>
+</main>
+
+<footer>
+  <div class="in">
+    <div class="fl"><img src="/assets/logo-mark.png" alt="" width="13" height="24"><b>food&amp;farm analytics</b></div>
+    <nav aria-label="Pie">
+      <a href="/cuaderno-digital">Cuaderno digital 2027</a>
+      <a href="/plantillas/">Plantillas gratis</a>
+      <a href="/herramientas/calculadora-caldo">Calculadora de caldo</a>
+      <a href="/herramientas/direccion-de-trabajo">Dirección de trabajo</a>
+      <a href="/fuentes-datos-publicos">Fuentes de datos públicos</a>
+      <a href="/usos/">Usos autorizados</a>
+      <a href="/metodo">Cómo comprobamos</a>
+      <a href="/asistentes-ia">Asistentes de IA</a>
+      <a href="/asesores">Asesores</a>
+      <a href="https://app.fnfanalytics.com/users/login/">Entrar</a>
+      <a href="/privacidad">Privacidad</a>
+      <a href="/aviso-legal">Aviso legal</a>
+    </nav>
+    <p>© 2026 · <a href="mailto:hola@fnfanalytics.com">hola@fnfanalytics.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
