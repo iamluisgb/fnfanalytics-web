@@ -1,1 +1,6 @@
 include: [".well-known"]
+
+# Las gemelas .md de /ayuda (llms.txt v2.1) se sirven tal cual. Si Jekyll las trata como
+# markdown, las convierte en HTML (y choca con el index.html de la misma carpeta):
+# solo «.markdown» es markdown; un .md es un fichero estatico.
+markdown_ext: "markdown"
